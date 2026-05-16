@@ -35,10 +35,6 @@ export default function HomeScreen() {
     );
   }
 
-  function toggleTheme() {
-    setTheme(colors.isNight ? "serene" : "night");
-  }
-
   function togglePostReview() {
     if (!isReviewingPost) {
       setSharedPhotos(originalPhotos);
@@ -69,9 +65,9 @@ export default function HomeScreen() {
         </Text>
 
         <ThemeToggle
-          isNight={colors.isNight}
-          colors={colors}
-          onToggle={toggleTheme}
+          mode={theme}
+          onChange={setTheme}
+          colors={{ chip: colors.chip, text: colors.text }}
         />
       </View>
 

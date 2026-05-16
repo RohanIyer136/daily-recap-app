@@ -1,18 +1,24 @@
 import { Pressable, Text } from "react-native";
 
+type ThemeMode = "night" | "serene";
+
 type ThemeToggleProps = {
-  isNight: boolean;
+  mode: ThemeMode;
+  onChange: (mode: ThemeMode) => void;
   colors: {
     chip: string;
     text: string;
   };
-  onToggle: () => void;
 };
 
-export function ThemeToggle({ isNight, colors, onToggle }: ThemeToggleProps) {
+export function ThemeToggle({ mode, onChange, colors }: ThemeToggleProps) {
+  const isNight = mode === "night";
+  const nextMode = isNight ? "serene" : "night";
+  const label = isNight ? "🌙 Night" : "☀️ Serene";
+
   return (
     <Pressable
-      onPress={onToggle}
+      onPress={() => onChange(nextMode)}
       style={{
         backgroundColor: colors.chip,
         paddingHorizontal: 16,
@@ -20,9 +26,7 @@ export function ThemeToggle({ isNight, colors, onToggle }: ThemeToggleProps) {
         borderRadius: 24,
       }}
     >
-      <Text style={{ color: colors.text, fontWeight: "700" }}>
-        {isNight ? "🌙 Night" : "☀️ Serene"}
-      </Text>
+      <Text style={{ color: colors.text, fontWeight: "700" }}>{label}</Text>
     </Pressable>
   );
 }

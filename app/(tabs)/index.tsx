@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { ActionButton } from "../../components/ActionButton";
 import { EmptyState } from "../../components/EmptyState";
@@ -7,6 +7,14 @@ import { ThemeToggle } from "../../components/ThemeToggle";
 import { momentLabels } from "../../data/mockMoments";
 import { getThemeColors } from "../../theme/colors";
 import { PickedPhoto, pickPhotosFromLibrary } from "../../utils/photoHelpers";
+import {
+  loadOriginalPhotos,
+  loadSharedPhotos,
+  loadTheme,
+  saveOriginalPhotos,
+  saveSharedPhotos,
+  saveTheme,
+} from "../../utils/storageHelpers";
 
 type ThemeMode = "night" | "serene";
 
@@ -18,6 +26,32 @@ export default function HomeScreen() {
 
   const colors = getThemeColors(theme);
   const visiblePhotos = isReviewingPost ? sharedPhotos : originalPhotos;
+  useEffect(() => {
+    async function loadSavedData() {
+      const savedTheme = await loadTheme();
+      const savedOriginalPhotos = await loadOriginalPhotos();
+      const savedSharedPhotos = await loadSharedPhotos();
+
+      if (savedTheme) {
+        setTheme(savedTheme);
+      }
+
+      setOriginalPhotos(savedOriginalPhotos);
+      setSharedPhotos(savedSharedPhotos);
+    }
+
+    loadSavedData();
+  }, []);
+
+  useEffect(() => {
+    saveTheme(theme);
+  }, [theme]);
+  useEffect(() => {
+    saveOriginalPhotos(originalPhotos);
+  }, [originalPhotos]);
+  useEffect(() => {
+    saveSharedPhotos(sharedPhotos);
+  }, [sharedPhotos]);
 
   async function pickTodayPhotos() {
     const picked = await pickPhotosFromLibrary();
